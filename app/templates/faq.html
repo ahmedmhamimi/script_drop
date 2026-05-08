@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"What is ScriptDrop?","acceptedAnswer":{"@type":"Answer","text":"ScriptDrop is a YouTube script writer for creators. You fill in your topic, tone, and niche, and the AI generates a full structured script with hook, sections, and a CTA — ready to record. No account required."}},
+    {"@type":"Question","name":"How does the one-time payment work?","acceptedAnswer":{"@type":"Answer","text":"You pay $14 once through Gumroad. Gumroad emails you a license key immediately. You paste that key back into ScriptDrop and your full script generates instantly. No subscription, no recurring charges, ever."}},
+    {"@type":"Question","name":"Do I need to create an account?","acceptedAnswer":{"@type":"Answer","text":"No. ScriptDrop requires zero account creation. Fill the form, see a preview, pay, paste the key, and get your script. The entire flow takes under 2 minutes."}},
+    {"@type":"Question","name":"What does the YouTube script include?","acceptedAnswer":{"@type":"Answer","text":"Every ScriptDrop script includes a hook in your chosen style, a brief intro, multiple content sections tailored to your video length, a call-to-action matched to your goal, and an outro — all in a natural, conversational tone ready to record."}},
+    {"@type":"Question","name":"How long does it take to generate a script?","acceptedAnswer":{"@type":"Answer","text":"The teaser preview generates in about 3 seconds. The full script takes 10 to 20 seconds depending on length. Most creators have their complete script in under 2 minutes from landing on the page."}},
+    {"@type":"Question","name":"What is a Gumroad license key?","acceptedAnswer":{"@type":"Answer","text":"A Gumroad license key is a unique code that Gumroad emails to you immediately after your purchase. It typically looks like XXXX-XXXX-XXXX-XXXX. You paste this key into ScriptDrop to unlock your full script. Each key unlocks one script."}},
+    {"@type":"Question","name":"Can I use ScriptDrop for multiple videos?","acceptedAnswer":{"@type":"Answer","text":"Each license key unlocks one script. For multiple videos, simply purchase again — each purchase is $14 and takes about 30 seconds. Many creators batch-purchase a few keys when planning their content month."}},
+    {"@type":"Question","name":"What hook styles does ScriptDrop support?","acceptedAnswer":{"@type":"Answer","text":"ScriptDrop supports five hook styles: Question (opens with a provocative question), Stat (opens with a surprising fact), Bold Claim (makes a strong statement), Story (drops into action mid-scene), and Controversy (challenges a common belief)."}},
+    {"@type":"Question","name":"What happens if my license key doesn't work?","acceptedAnswer":{"@type":"Answer","text":"First, check that you copied the full key including any dashes, and that there are no extra spaces. If the key is valid and still not working, contact a.mhamimi@outlook.com with your Gumroad order number."}},
+    {"@type":"Question","name":"Is there a refund policy?","acceptedAnswer":{"@type":"Answer","text":"Due to the instant digital delivery nature of ScriptDrop, refunds are not guaranteed. If you experience a technical issue preventing script delivery, contact a.mhamimi@outlook.com and it will be reviewed on a case-by-case basis."}}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<section class="py-20 px-5">
+  <div class="max-w-2xl mx-auto">
+    <h1 class="font-display text-5xl md:text-6xl font-black mb-4">FAQ</h1>
+    <p class="text-lg text-[#6B6560] mb-14">Everything you need to know about ScriptDrop before you try it.</p>
+
+    <div class="space-y-4">
+      {% set faqs = [
+        ("What is ScriptDrop?", "ScriptDrop is a YouTube script writer for creators. You fill in your video topic, tone, and niche, and the AI generates a full structured script — hook, intro, content sections, CTA, and outro — ready to record. No account required, no subscription. One payment per script."),
+        ("How does the one-time payment work?", "You pay $14 once through Gumroad. Gumroad emails you a license key immediately after payment. You paste that key back into ScriptDrop on the same page and your full script generates instantly. There are no recurring charges, no subscriptions, and no account is ever created on ScriptDrop."),
+        ("Do I need to create an account?", "No. ScriptDrop requires zero account creation. You fill the form, see a preview of your hook for free, pay through Gumroad, paste the license key, and get your script. The entire flow takes under 2 minutes and leaves no trace on ScriptDrop's side."),
+        ("What does the YouTube script include?", "Every ScriptDrop script includes a hook written in your chosen style, a brief intro that sets up the video, multiple content sections scaled to your target video length, a call-to-action matched specifically to your goal (subscribe, like, comment, link, or product), and a closing outro. All sections are clearly labeled. All language is written to be spoken, not read."),
+        ("How long does it take to generate a script?", "The teaser preview (hook + first 2 lines) generates in about 3 seconds. The full script generates in 10 to 20 seconds depending on video length. Most creators have their complete, download-ready script within 2 minutes of landing on the page."),
+        ("What is a Gumroad license key?", "A Gumroad license key is a unique alphanumeric code that Gumroad emails to you immediately after your purchase. It typically looks like XXXX-XXXX-XXXX-XXXX. You copy it from the email and paste it back into ScriptDrop to unlock your full script. Each key unlocks exactly one script generation."),
+        ("Can I use ScriptDrop for multiple videos?", "Each license key unlocks one script generation. For your next video, purchase again — it takes about 30 seconds and costs $14 each time. Some creators batch-purchase several keys at the start of the month when they plan their content calendar. The keys don't expire so you can use them whenever you're ready."),
+        ("What hook styles does ScriptDrop support?", "ScriptDrop supports five hook styles: Question (opens with a provocative question your audience wants answered), Stat (opens with a surprising number or fact), Bold Claim (makes a strong, attention-grabbing statement), Story (drops the viewer into an action mid-scene), and Controversy (challenges something the viewer believes is true). Each style is applied specifically to your topic."),
+        ("What happens if my license key doesn't work?", "First, check that you've copied the entire key without extra spaces, and that you haven't already used it for a previous generation. If the key is new and still showing as invalid, email a.mhamimi@outlook.com with your Gumroad order number and the key, and it will be resolved."),
+        ("Is there a refund policy?", "Because ScriptDrop delivers digital content instantly, refunds are not guaranteed as standard policy. If you experience a genuine technical failure — for example, a key that was never delivered or a generation that failed — contact a.mhamimi@outlook.com with your order details and it will be reviewed individually.")
+      ] %}
+
+      {% for q, a in faqs %}
+      <details class="group bg-white/[0.03] border border-white/8 rounded-xl overflow-hidden">
+        <summary class="px-6 py-4 cursor-pointer text-sm font-medium text-[#F0EBE3] hover:text-white flex justify-between items-center gap-4">
+          <span>{{ q }}</span>
+          <span class="text-[#4A4540] group-open:rotate-180 transition-transform flex-shrink-0">▾</span>
+        </summary>
+        <p class="px-6 pb-5 text-sm text-[#6B6560] leading-relaxed">{{ a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+
+    <div class="mt-14 text-center">
+      <p class="text-[#6B6560] text-sm mb-6">Still have a question? Email <a href="mailto:a.mhamimi@outlook.com" class="text-[#E8321A] hover:underline">a.mhamimi@outlook.com</a></p>
+      <a href="/#generator" class="inline-block bg-[#E8321A] hover:bg-[#C42B15] text-white font-semibold px-8 py-4 rounded-xl text-base transition-all">Write my script — $14 →</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

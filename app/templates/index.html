@@ -1,0 +1,384 @@
+{% extends "base.html" %}
+
+{% block extra_head %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ScriptDrop",
+  "url": "https://scriptdrop.vamimi.com",
+  "applicationCategory": "ProductivityApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "14.00",
+    "priceCurrency": "USD"
+  },
+  "description": "YouTube script writer for creators. Generate a full structured script in 30 seconds. One-time payment, no account needed."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "What is ScriptDrop?", "acceptedAnswer": {"@type": "Answer", "text": "ScriptDrop is a YouTube script writer for creators. You fill in your topic, tone, and niche, and the AI generates a full structured script complete with hook, sections, and a CTA — ready to record. No account required."}},
+    {"@type": "Question", "name": "How does the one-time payment work?", "acceptedAnswer": {"@type": "Answer", "text": "You pay once through Gumroad for $14. Gumroad emails you a license key immediately. You paste that key back into ScriptDrop and your full script generates instantly. That's it — no subscription, no recurring charges."}},
+    {"@type": "Question", "name": "Do I need to create an account?", "acceptedAnswer": {"@type": "Answer", "text": "No. ScriptDrop requires zero account creation. You fill the form, see a preview, pay, paste the key, and get your script. The entire flow takes under 2 minutes."}},
+    {"@type": "Question", "name": "What does the YouTube script include?", "acceptedAnswer": {"@type": "Answer", "text": "Every ScriptDrop script includes a hook (in your chosen style), a brief intro, 3 or more content sections tailored to your video length, a call-to-action, and an outro. All written in a natural, conversational tone ready to record."}},
+    {"@type": "Question", "name": "How long does generation take?", "acceptedAnswer": {"@type": "Answer", "text": "The teaser preview generates in about 3 seconds. The full script generates in 10 to 20 seconds depending on length. Most creators have their script ready in under 2 minutes from landing on the page."}},
+    {"@type": "Question", "name": "Can I use ScriptDrop for multiple videos?", "acceptedAnswer": {"@type": "Answer", "text": "Each license key unlocks one script. For multiple videos, simply purchase again — each purchase is $14 and takes about 30 seconds. Many creators batch-purchase a few keys when they plan their content month."}}
+  ]
+}
+</script>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  document.body.setAttribute('data-gumroad-url', '{{ gumroad_url | default("https://app.gumroad.com/l/scriptdrop", true) }}');
+</script>
+{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="relative overflow-hidden pt-20 pb-16 px-5">
+  <!-- Background grain -->
+  <div class="absolute inset-0 noise-bg opacity-30 pointer-events-none"></div>
+  <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#E8321A]/10 blur-[120px] pointer-events-none rounded-full"></div>
+
+  <div class="max-w-3xl mx-auto text-center relative">
+    <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 text-xs text-[#A8A09A] mb-6">
+      <span class="w-1.5 h-1.5 bg-[#E8321A] rounded-full animate-pulse"></span>
+      No account. No subscription. One script, one payment.
+    </div>
+
+    <h1 class="font-display text-5xl md:text-6xl lg:text-7xl font-black leading-[1.05] tracking-tight mb-6">
+      The YouTube<br /><span class="text-[#E8321A]">script writer</span><br />for creators.
+    </h1>
+
+    <p class="text-lg md:text-xl text-[#8A8480] max-w-xl mx-auto mb-10 leading-relaxed">
+      Stop staring at a blank page. Enter your topic and tone, see a live preview of your hook, pay once, and download your full structured script in under 2 minutes.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <a href="#generator" class="bg-[#E8321A] hover:bg-[#C42B15] text-white font-semibold px-8 py-4 rounded-xl text-base transition-all hover:scale-[1.02] active:scale-[0.98]">
+        Write my script — $14 →
+      </a>
+      <a href="/how-it-works" class="border border-white/15 hover:border-white/30 text-[#A8A09A] hover:text-white font-medium px-8 py-4 rounded-xl text-base transition-all">
+        See how it works
+      </a>
+    </div>
+
+    <!-- Social proof strip -->
+    <div class="mt-12 flex flex-wrap justify-center gap-x-8 gap-y-3 text-sm text-[#5A5450]">
+      <span>✓ Structured sections included</span>
+      <span>✓ 5 hook styles</span>
+      <span>✓ CTA-optimized</span>
+      <span>✓ Download as .txt</span>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS (3-step) -->
+<section class="py-16 px-5 border-t border-white/5">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-2">How ScriptDrop works</h2>
+    <p class="text-center text-[#6B6560] mb-12">Three steps. Under two minutes. No account required.</p>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white/[0.03] border border-white/8 rounded-2xl p-6">
+        <div class="text-4xl font-black text-[#E8321A]/30 font-display mb-3">01</div>
+        <h3 class="font-semibold text-[#F0EBE3] mb-2">Fill the form</h3>
+        <p class="text-sm text-[#6B6560] leading-relaxed">Enter your video topic, tone, niche, and target duration. Choose a hook style and what you want your CTA to do.</p>
+      </div>
+      <div class="bg-white/[0.03] border border-white/8 rounded-2xl p-6">
+        <div class="text-4xl font-black text-[#E8321A]/30 font-display mb-3">02</div>
+        <h3 class="font-semibold text-[#F0EBE3] mb-2">Preview your hook</h3>
+        <p class="text-sm text-[#6B6560] leading-relaxed">See your actual hook and first lines generated live — for free. If it's good, unlock the full script with a one-time $14 payment via Gumroad.</p>
+      </div>
+      <div class="bg-white/[0.03] border border-white/8 rounded-2xl p-6">
+        <div class="text-4xl font-black text-[#E8321A]/30 font-display mb-3">03</div>
+        <h3 class="font-semibold text-[#F0EBE3] mb-2">Paste key, get script</h3>
+        <p class="text-sm text-[#6B6560] leading-relaxed">Gumroad emails your license key immediately after purchase. Paste it back in and your full script generates in seconds. Copy or download as .txt.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GENERATOR -->
+<section id="generator" class="py-16 px-5 border-t border-white/5">
+  <div class="max-w-2xl mx-auto">
+    <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-2">Write your script</h2>
+    <p class="text-center text-[#6B6560] mb-10">Fill in the details below to generate your hook preview — free, no payment needed yet.</p>
+
+    <!-- Error banner -->
+    <div id="error-banner" class="hidden mb-6 bg-red-900/30 border border-red-700/40 text-red-300 rounded-xl px-5 py-4 text-sm"></div>
+
+    <!-- INPUT FORM -->
+    <div id="input-form-section">
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-6 md:p-8 space-y-5">
+
+        <div>
+          <label for="topic" class="block text-sm font-medium text-[#C8C0B8] mb-1.5">Video topic <span class="text-[#E8321A]">*</span></label>
+          <input id="topic" type="text" maxlength="200" placeholder="e.g. How to grow on YouTube with 0 subscribers in 2025"
+            class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-[#F0EBE3] placeholder-[#4A4540] text-sm focus:outline-none focus:border-[#E8321A]/50 focus:ring-1 focus:ring-[#E8321A]/30 transition-all" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label for="tone" class="block text-sm font-medium text-[#C8C0B8] mb-1.5">Tone</label>
+            <select id="tone" class="w-full bg-[#1A1A1A] border border-white/10 rounded-xl px-4 py-3 text-[#F0EBE3] text-sm focus:outline-none focus:border-[#E8321A]/50 transition-all">
+              <option value="educational">Educational</option>
+              <option value="entertaining">Entertaining</option>
+              <option value="motivational">Motivational</option>
+              <option value="storytelling">Storytelling</option>
+              <option value="listicle">Listicle</option>
+            </select>
+          </div>
+          <div>
+            <label for="duration" class="block text-sm font-medium text-[#C8C0B8] mb-1.5">Video length</label>
+            <select id="duration" class="w-full bg-[#1A1A1A] border border-white/10 rounded-xl px-4 py-3 text-[#F0EBE3] text-sm focus:outline-none focus:border-[#E8321A]/50 transition-all">
+              <option value="5">5 minutes</option>
+              <option value="8">8 minutes</option>
+              <option value="10" selected>10 minutes</option>
+              <option value="15">15 minutes</option>
+              <option value="20">20 minutes</option>
+              <option value="30">30 minutes</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="niche" class="block text-sm font-medium text-[#C8C0B8] mb-1.5">Your channel niche</label>
+          <input id="niche" type="text" maxlength="100" placeholder="e.g. Personal finance, Gaming, Fitness, Tech reviews…"
+            class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-[#F0EBE3] placeholder-[#4A4540] text-sm focus:outline-none focus:border-[#E8321A]/50 focus:ring-1 focus:ring-[#E8321A]/30 transition-all" />
+        </div>
+
+        <!-- Advanced (collapsed by default) -->
+        <details class="group">
+          <summary class="text-sm text-[#6B6560] cursor-pointer hover:text-[#A8A09A] transition-colors select-none">
+            ▸ Advanced options (hook style &amp; CTA)
+          </summary>
+          <div class="mt-4 grid grid-cols-2 gap-4">
+            <div>
+              <label for="hook_style" class="block text-sm font-medium text-[#C8C0B8] mb-1.5">Hook style</label>
+              <select id="hook_style" class="w-full bg-[#1A1A1A] border border-white/10 rounded-xl px-4 py-3 text-[#F0EBE3] text-sm focus:outline-none focus:border-[#E8321A]/50 transition-all">
+                <option value="question">Question</option>
+                <option value="stat">Surprising stat</option>
+                <option value="bold_claim">Bold claim</option>
+                <option value="story">Story</option>
+                <option value="controversy">Controversy</option>
+              </select>
+            </div>
+            <div>
+              <label for="cta_goal" class="block text-sm font-medium text-[#C8C0B8] mb-1.5">CTA goal</label>
+              <select id="cta_goal" class="w-full bg-[#1A1A1A] border border-white/10 rounded-xl px-4 py-3 text-[#F0EBE3] text-sm focus:outline-none focus:border-[#E8321A]/50 transition-all">
+                <option value="subscribe">Get subscribers</option>
+                <option value="like">Get likes</option>
+                <option value="comment">Drive comments</option>
+                <option value="visit_link">Send to link</option>
+                <option value="buy_product">Sell a product</option>
+              </select>
+            </div>
+          </div>
+        </details>
+
+        <button id="teaser-btn" onclick="submitTeaserForm(event)"
+          class="w-full bg-[#E8321A] hover:bg-[#C42B15] disabled:opacity-50 disabled:cursor-not-allowed text-white font-semibold py-4 rounded-xl text-base transition-all hover:scale-[1.01] active:scale-[0.99]">
+          Preview my hook — free →
+        </button>
+      </div>
+    </div>
+
+    <!-- TEASER DISPLAY (hidden until generated) -->
+    <div id="teaser-section" class="hidden mt-8">
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-6 md:p-8">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="w-2 h-2 bg-green-400 rounded-full"></span>
+          <p class="text-xs font-semibold uppercase tracking-widest text-[#6B6560]">Your hook preview</p>
+        </div>
+
+        <!-- Hook line (visible) -->
+        <p id="hook-line" class="text-[#F0EBE3] text-lg font-medium leading-relaxed mb-4 border-l-2 border-[#E8321A] pl-4"></p>
+
+        <!-- Blurred lines -->
+        <div class="relative">
+          <div class="space-y-3">
+            <p id="blur-line-1" class="blurred-line text-[#C8C0B8] text-sm leading-relaxed"></p>
+            <p id="blur-line-2" class="blurred-line text-[#C8C0B8] text-sm leading-relaxed"></p>
+            <p class="blurred-line text-[#A8A09A] text-sm">And the full script continues with structured sections, transitions, and a CTA tailored to your goal...</p>
+          </div>
+          <!-- Blur overlay -->
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0E0E0E] via-[#0E0E0E]/80 to-transparent rounded-xl flex items-end justify-center pb-2">
+          </div>
+        </div>
+
+        <!-- Paywall -->
+        <div class="mt-6 border-t border-white/10 pt-6">
+          <p class="text-center text-[#8A8480] text-sm mb-4">Unlock your full script — structured sections, transitions &amp; CTA included.</p>
+          <button onclick="openGumroad()"
+            class="w-full bg-[#E8321A] hover:bg-[#C42B15] text-white font-bold py-4 rounded-xl text-base transition-all hover:scale-[1.01] active:scale-[0.99] mb-4">
+            Buy full script — $14 →
+          </button>
+          <p class="text-center text-xs text-[#4A4540]">Secure checkout via Gumroad. License key emailed instantly after purchase.</p>
+        </div>
+      </div>
+
+      <!-- License key section -->
+      <div class="mt-4 bg-white/[0.02] border border-white/8 rounded-2xl p-6">
+        <p class="text-sm font-medium text-[#C8C0B8] mb-3">Already purchased? Paste your license key:</p>
+        <div class="flex gap-3">
+          <input id="license-key-input" type="text" placeholder="XXXX-XXXX-XXXX-XXXX"
+            class="flex-1 bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-[#F0EBE3] placeholder-[#4A4540] text-sm font-mono focus:outline-none focus:border-[#E8321A]/50 focus:ring-1 focus:ring-[#E8321A]/30 transition-all" />
+          <button id="generate-btn" onclick="submitGenerateForm(event)"
+            class="bg-white/10 hover:bg-white/15 border border-white/10 text-white font-semibold px-5 py-3 rounded-xl text-sm transition-all whitespace-nowrap">
+            Generate →
+          </button>
+        </div>
+        <p id="key-status" class="hidden mt-2 text-xs"></p>
+      </div>
+    </div>
+
+    <!-- FULL SCRIPT OUTPUT (hidden until generated) -->
+    <div id="script-section" class="hidden mt-8">
+      <div class="bg-white/[0.03] border border-white/10 rounded-2xl p-6 md:p-8">
+        <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 bg-[#E8321A] rounded-full"></span>
+            <p class="text-xs font-semibold uppercase tracking-widest text-[#6B6560]">Your full script</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="word-count-badge" class="text-xs text-[#5A5450] bg-white/5 border border-white/8 rounded-full px-3 py-1"></span>
+            <button onclick="copyScript()" class="text-xs text-[#A8A09A] hover:text-white border border-white/10 hover:border-white/20 px-3 py-1.5 rounded-lg transition-all">
+              Copy
+            </button>
+            <button onclick="downloadScript()" class="text-xs bg-[#E8321A] hover:bg-[#C42B15] text-white px-3 py-1.5 rounded-lg transition-all">
+              Download .txt
+            </button>
+          </div>
+        </div>
+        <div id="copy-toast" class="hidden mb-3 text-xs text-green-400 text-center">✓ Copied to clipboard</div>
+        <pre id="script-output" class="script-output text-[#D0C8C0] text-sm leading-7 whitespace-pre-wrap font-sans overflow-x-auto"></pre>
+      </div>
+      <p class="text-center text-xs text-[#4A4540] mt-4">
+        Need another script? <a href="#generator" onclick="resetForm()" class="underline hover:text-[#A8A09A]">Start a new one →</a>
+      </p>
+    </div>
+
+    <!-- Loading spinner -->
+    <div id="loading-spinner" class="hidden mt-8 text-center py-12">
+      <div class="inline-block w-8 h-8 border-2 border-[#E8321A] border-t-transparent rounded-full animate-spin"></div>
+      <p id="loading-text" class="mt-3 text-sm text-[#6B6560]">Generating your hook...</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="py-16 px-5 border-t border-white/5">
+  <div class="max-w-5xl mx-auto">
+    <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-2">What you get with every script</h2>
+    <p class="text-center text-[#6B6560] mb-12">Every ScriptDrop script is structured for maximum viewer retention and conversion.</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="bg-white/[0.03] border border-white/8 rounded-2xl p-5">
+        <div class="text-2xl mb-3">🎣</div>
+        <h3 class="font-semibold text-[#F0EBE3] mb-2">5 hook styles</h3>
+        <p class="text-sm text-[#6B6560] leading-relaxed">Choose from question, stat, bold claim, story, or controversy — every hook style is engineered to stop the scroll in the first 5 seconds.</p>
+      </div>
+      <div class="bg-white/[0.03] border border-white/8 rounded-2xl p-5">
+        <div class="text-2xl mb-3">🏗️</div>
+        <h3 class="font-semibold text-[#F0EBE3] mb-2">Structured sections</h3>
+        <p class="text-sm text-[#6B6560] leading-relaxed">Hook, intro, content sections scaled to your video length, CTA, and outro — all clearly labeled so you know exactly what to record and when.</p>
+      </div>
+      <div class="bg-white/[0.03] border border-white/8 rounded-2xl p-5">
+        <div class="text-2xl mb-3">🎯</div>
+        <h3 class="font-semibold text-[#F0EBE3] mb-2">CTA-optimized</h3>
+        <p class="text-sm text-[#6B6560] leading-relaxed">Tell ScriptDrop whether you want subscribers, likes, comments, link clicks, or product sales — and the CTA will be written specifically for that goal.</p>
+      </div>
+      <div class="bg-white/[0.03] border border-white/8 rounded-2xl p-5">
+        <div class="text-2xl mb-3">🎤</div>
+        <h3 class="font-semibold text-[#F0EBE3] mb-2">Natural, speakable</h3>
+        <p class="text-sm text-[#6B6560] leading-relaxed">Every line is written to be spoken, not read. No robotic sentences or filler. The script flows naturally from section to section as if you wrote it yourself.</p>
+      </div>
+      <div class="bg-white/[0.03] border border-white/8 rounded-2xl p-5">
+        <div class="text-2xl mb-3">⏱️</div>
+        <h3 class="font-semibold text-[#F0EBE3] mb-2">Length-calibrated</h3>
+        <p class="text-sm text-[#6B6560] leading-relaxed">Set your target video length from 5 to 30 minutes. ScriptDrop targets the right word count automatically — no padding, no cutting short.</p>
+      </div>
+      <div class="bg-white/[0.03] border border-white/8 rounded-2xl p-5">
+        <div class="text-2xl mb-3">📥</div>
+        <h3 class="font-semibold text-[#F0EBE3] mb-2">Instant download</h3>
+        <p class="text-sm text-[#6B6560] leading-relaxed">Copy to clipboard or download as a .txt file in one click. Use it in your teleprompter, Google Docs, or anywhere else in your workflow.</p>
+      </div>
+    </div>
+    <div class="text-center mt-10">
+      <a href="/features" class="text-sm text-[#E8321A] hover:text-[#C42B15] font-medium">See all features →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="py-16 px-5 border-t border-white/5">
+  <div class="max-w-2xl mx-auto">
+    <h2 class="font-display text-3xl md:text-4xl font-bold text-center mb-10">Frequently asked questions</h2>
+    <div class="space-y-4">
+      <details class="group bg-white/[0.03] border border-white/8 rounded-xl overflow-hidden">
+        <summary class="px-6 py-4 cursor-pointer text-sm font-medium text-[#F0EBE3] hover:text-white flex justify-between items-center">
+          What is ScriptDrop?
+          <span class="text-[#4A4540] group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <p class="px-6 pb-5 text-sm text-[#6B6560] leading-relaxed">ScriptDrop is a YouTube script writer for creators. You fill in your topic, tone, and niche, and the AI generates a full structured script complete with hook, sections, and a CTA — ready to record. No account required.</p>
+      </details>
+      <details class="group bg-white/[0.03] border border-white/8 rounded-xl overflow-hidden">
+        <summary class="px-6 py-4 cursor-pointer text-sm font-medium text-[#F0EBE3] hover:text-white flex justify-between items-center">
+          How does the one-time payment work?
+          <span class="text-[#4A4540] group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <p class="px-6 pb-5 text-sm text-[#6B6560] leading-relaxed">You pay once through Gumroad for $14. Gumroad emails you a license key immediately. You paste that key back into ScriptDrop and your full script generates instantly. No subscription. No recurring charges.</p>
+      </details>
+      <details class="group bg-white/[0.03] border border-white/8 rounded-xl overflow-hidden">
+        <summary class="px-6 py-4 cursor-pointer text-sm font-medium text-[#F0EBE3] hover:text-white flex justify-between items-center">
+          Do I need to create an account?
+          <span class="text-[#4A4540] group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <p class="px-6 pb-5 text-sm text-[#6B6560] leading-relaxed">No. ScriptDrop requires zero account creation. Fill the form, see a preview, pay, paste the key, and get your script. The entire flow takes under 2 minutes.</p>
+      </details>
+      <details class="group bg-white/[0.03] border border-white/8 rounded-xl overflow-hidden">
+        <summary class="px-6 py-4 cursor-pointer text-sm font-medium text-[#F0EBE3] hover:text-white flex justify-between items-center">
+          What does the YouTube script include?
+          <span class="text-[#4A4540] group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <p class="px-6 pb-5 text-sm text-[#6B6560] leading-relaxed">Every ScriptDrop script includes a hook in your chosen style, a brief intro, 3 or more content sections tailored to your video length, a call-to-action, and an outro — all written in a natural, conversational tone ready to record.</p>
+      </details>
+      <details class="group bg-white/[0.03] border border-white/8 rounded-xl overflow-hidden">
+        <summary class="px-6 py-4 cursor-pointer text-sm font-medium text-[#F0EBE3] hover:text-white flex justify-between items-center">
+          How long does generation take?
+          <span class="text-[#4A4540] group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <p class="px-6 pb-5 text-sm text-[#6B6560] leading-relaxed">The teaser preview generates in about 3 seconds. The full script generates in 10 to 20 seconds depending on length. Most creators have their script ready in under 2 minutes from landing on the page.</p>
+      </details>
+      <details class="group bg-white/[0.03] border border-white/8 rounded-xl overflow-hidden">
+        <summary class="px-6 py-4 cursor-pointer text-sm font-medium text-[#F0EBE3] hover:text-white flex justify-between items-center">
+          Can I use ScriptDrop for multiple videos?
+          <span class="text-[#4A4540] group-open:rotate-180 transition-transform">▾</span>
+        </summary>
+        <p class="px-6 pb-5 text-sm text-[#6B6560] leading-relaxed">Each license key unlocks one script. For multiple videos, simply purchase again — each purchase is $14 and takes about 30 seconds. Many creators batch-purchase a few keys when they plan their content calendar.</p>
+      </details>
+    </div>
+    <div class="text-center mt-8">
+      <a href="/faq" class="text-sm text-[#E8321A] hover:text-[#C42B15] font-medium">See all questions →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING CTA -->
+<section class="py-20 px-5 border-t border-white/5">
+  <div class="max-w-xl mx-auto text-center">
+    <h2 class="font-display text-4xl md:text-5xl font-black mb-4">Ready to <span class="text-[#E8321A]">write?</span></h2>
+    <p class="text-[#6B6560] mb-8">One topic. One payment. One script. No account needed.</p>
+    <a href="#generator" class="inline-block bg-[#E8321A] hover:bg-[#C42B15] text-white font-bold px-10 py-4 rounded-xl text-lg transition-all hover:scale-[1.02] active:scale-[0.98]">
+      Write my YouTube script →
+    </a>
+  </div>
+</section>
+
+{% endblock %}

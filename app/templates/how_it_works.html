@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="py-20 px-5">
+  <div class="max-w-3xl mx-auto">
+    <h1 class="font-display text-5xl md:text-6xl font-black mb-4">How ScriptDrop works</h1>
+    <p class="text-lg text-[#6B6560] mb-16 leading-relaxed">ScriptDrop is built around one idea: the fastest path from "I have a topic" to "I have a script I can record." Here's exactly what happens, step by step.</p>
+
+    <div class="space-y-10">
+      <div class="flex gap-6">
+        <div class="flex-shrink-0 w-12 h-12 bg-[#E8321A]/10 border border-[#E8321A]/20 rounded-xl flex items-center justify-center font-display font-black text-[#E8321A]">1</div>
+        <div>
+          <h2 class="font-semibold text-[#F0EBE3] text-lg mb-2">Fill in your video details</h2>
+          <p class="text-[#6B6560] leading-relaxed text-sm">Enter your video topic, select your tone (educational, entertaining, motivational, storytelling, or listicle), choose your target video length, and describe your channel niche. In advanced options, you can pick a hook style and specify what you want your CTA to accomplish. The whole form takes about 60 seconds to fill.</p>
+        </div>
+      </div>
+      <div class="flex gap-6">
+        <div class="flex-shrink-0 w-12 h-12 bg-[#E8321A]/10 border border-[#E8321A]/20 rounded-xl flex items-center justify-center font-display font-black text-[#E8321A]">2</div>
+        <div>
+          <h2 class="font-semibold text-[#F0EBE3] text-lg mb-2">See your hook preview — free</h2>
+          <p class="text-[#6B6560] leading-relaxed text-sm">Click "Preview my hook." ScriptDrop generates your actual opening hook and the first two lines of your script in about 3 seconds — completely free. You can read your hook before you pay a single cent. The rest of the script is blurred until you unlock it. This way, you're paying for something you've already seen, not hoping for the best.</p>
+        </div>
+      </div>
+      <div class="flex gap-6">
+        <div class="flex-shrink-0 w-12 h-12 bg-[#E8321A]/10 border border-[#E8321A]/20 rounded-xl flex items-center justify-center font-display font-black text-[#E8321A]">3</div>
+        <div>
+          <h2 class="font-semibold text-[#F0EBE3] text-lg mb-2">Pay $14 on Gumroad</h2>
+          <p class="text-[#6B6560] leading-relaxed text-sm">If the hook looks good, click "Buy full script." You're taken to Gumroad's checkout — a trusted platform used by thousands of creators and digital sellers. Pay $14 once. Gumroad emails you a license key within seconds. No account on ScriptDrop is ever created. No recurring charges. This is a single transaction.</p>
+        </div>
+      </div>
+      <div class="flex gap-6">
+        <div class="flex-shrink-0 w-12 h-12 bg-[#E8321A]/10 border border-[#E8321A]/20 rounded-xl flex items-center justify-center font-display font-black text-[#E8321A]">4</div>
+        <div>
+          <h2 class="font-semibold text-[#F0EBE3] text-lg mb-2">Paste your key, get your script</h2>
+          <p class="text-[#6B6560] leading-relaxed text-sm">Back on ScriptDrop, paste your license key into the input box and click Generate. ScriptDrop validates the key against Gumroad's API in real time, then generates your full script in 10 to 20 seconds. The complete script — hook, intro, all content sections, CTA, and outro — appears on screen, ready to copy or download as a .txt file.</p>
+        </div>
+      </div>
+      <div class="flex gap-6">
+        <div class="flex-shrink-0 w-12 h-12 bg-[#E8321A]/10 border border-[#E8321A]/20 rounded-xl flex items-center justify-center font-display font-black text-[#E8321A]">5</div>
+        <div>
+          <h2 class="font-semibold text-[#F0EBE3] text-lg mb-2">You're done</h2>
+          <p class="text-[#6B6560] leading-relaxed text-sm">Download the .txt file, open it in your teleprompter or Google Docs, and record. There's nothing else. No dashboard to log into, no saved history, no emails from us. The transaction is complete. For your next video, the process takes the same 2 minutes — or less once you know what you're doing.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16 flex flex-col sm:flex-row gap-4">
+      <a href="/#generator" class="bg-[#E8321A] hover:bg-[#C42B15] text-white font-semibold px-8 py-4 rounded-xl text-base transition-all text-center">Write my script — $14 →</a>
+      <a href="/features" class="border border-white/15 hover:border-white/30 text-[#A8A09A] hover:text-white font-medium px-8 py-4 rounded-xl text-base transition-all text-center">See all features →</a>
+    </div>
+
+    <div class="mt-12 border-t border-white/8 pt-8">
+      <h2 class="font-semibold text-[#F0EBE3] mb-6">Common questions</h2>
+      <div class="space-y-4">
+        <details class="group bg-white/[0.03] border border-white/8 rounded-xl overflow-hidden">
+          <summary class="px-5 py-4 cursor-pointer text-sm font-medium text-[#F0EBE3] flex justify-between items-center">What if I don't get my license key? <span class="text-[#4A4540] group-open:rotate-180 transition-transform">▾</span></summary>
+          <p class="px-5 pb-4 text-sm text-[#6B6560] leading-relaxed">Check your spam folder first. Gumroad emails are occasionally filtered. If it's genuinely missing, contact Gumroad support directly — they handle all payment and key delivery. For any other issue, email a.mhamimi@outlook.com.</p>
+        </details>
+        <details class="group bg-white/[0.03] border border-white/8 rounded-xl overflow-hidden">
+          <summary class="px-5 py-4 cursor-pointer text-sm font-medium text-[#F0EBE3] flex justify-between items-center">Is the Gumroad payment secure? <span class="text-[#4A4540] group-open:rotate-180 transition-transform">▾</span></summary>
+          <p class="px-5 pb-4 text-sm text-[#6B6560] leading-relaxed">Yes. Gumroad is a well-established payment platform trusted by hundreds of thousands of digital sellers. ScriptDrop never touches your payment details — all billing is handled entirely by Gumroad.</p>
+        </details>
+        <details class="group bg-white/[0.03] border border-white/8 rounded-xl overflow-hidden">
+          <summary class="px-5 py-4 cursor-pointer text-sm font-medium text-[#F0EBE3] flex justify-between items-center">Is my script stored anywhere? <span class="text-[#4A4540] group-open:rotate-180 transition-transform">▾</span></summary>
+          <p class="px-5 pb-4 text-sm text-[#6B6560] leading-relaxed">No. ScriptDrop does not store your script, your topic, or your license key. Once you close the page, the script is gone — which is why we recommend downloading it as a .txt file before you leave.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

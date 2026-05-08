@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ meta_description }}" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="{{ canonical_url }}" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="{{ page_title }}" />
+  <meta property="og:description" content="{{ meta_description }}" />
+  <meta property="og:image" content="https://scriptdrop.vamimi.com/static/img/logo-og.png" />
+  <meta property="og:url" content="{{ canonical_url }}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ScriptDrop" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="{{ page_title }}" />
+  <meta name="twitter:description" content="{{ meta_description }}" />
+  <meta name="twitter:image" content="https://scriptdrop.vamimi.com/static/img/logo-og.png" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="/static/img/favicon.ico" type="image/x-icon" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" />
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="/static/css/app.css" />
+
+  {% block extra_head %}{% endblock %}
+
+  <!-- TODO: Add Google Analytics / Plausible snippet here -->
+</head>
+<body class="bg-[#0E0E0E] text-[#F0EBE3] min-h-screen flex flex-col">
+
+  <!-- NAV -->
+  <header class="sticky top-0 z-50 border-b border-white/10 bg-[#0E0E0E]/90 backdrop-blur-md">
+    <nav class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2 group">
+        <span class="text-[#E8321A] text-2xl font-black tracking-tight font-display">Script<span class="text-[#F0EBE3]">Drop</span></span>
+      </a>
+      <!-- Desktop nav -->
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium text-[#A8A09A]">
+        <li><a href="/how-it-works" class="hover:text-[#F0EBE3] transition-colors">How it works</a></li>
+        <li><a href="/features" class="hover:text-[#F0EBE3] transition-colors">Features</a></li>
+        <li><a href="/faq" class="hover:text-[#F0EBE3] transition-colors">FAQ</a></li>
+        <li><a href="/blog" class="hover:text-[#F0EBE3] transition-colors">Blog</a></li>
+      </ul>
+      <a href="/#generator" class="hidden md:block bg-[#E8321A] hover:bg-[#C42B15] text-white text-sm font-semibold px-4 py-2 rounded-lg transition-colors">
+        Write my script →
+      </a>
+      <!-- Mobile hamburger -->
+      <button id="nav-toggle" class="md:hidden p-2 text-[#A8A09A]" aria-label="Toggle navigation">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M3 6h16M3 11h16M3 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </nav>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-[#0E0E0E]">
+      <ul class="flex flex-col px-5 py-4 gap-4 text-sm font-medium text-[#A8A09A]">
+        <li><a href="/how-it-works" class="block hover:text-white">How it works</a></li>
+        <li><a href="/features" class="block hover:text-white">Features</a></li>
+        <li><a href="/faq" class="block hover:text-white">FAQ</a></li>
+        <li><a href="/blog" class="block hover:text-white">Blog</a></li>
+        <li><a href="/#generator" class="block text-[#E8321A] font-semibold">Write my script →</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-[#080808] mt-20">
+    <div class="max-w-6xl mx-auto px-5 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div>
+        <span class="text-[#E8321A] text-xl font-black font-display">Script<span class="text-[#F0EBE3]">Drop</span></span>
+        <p class="mt-3 text-sm text-[#6B6560] leading-relaxed">YouTube script writer for creators. One-time payment. No account. No subscription.</p>
+        <p class="mt-2 text-xs text-[#4A4540]">Built by <a href="/about" class="underline hover:text-[#A8A09A]">Ahmed Mohamed Hamimi</a></p>
+      </div>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-[#4A4540] mb-4">Product</p>
+        <ul class="space-y-2 text-sm text-[#6B6560]">
+          <li><a href="/how-it-works" class="hover:text-[#F0EBE3] transition-colors">How it works</a></li>
+          <li><a href="/features" class="hover:text-[#F0EBE3] transition-colors">Features</a></li>
+          <li><a href="/faq" class="hover:text-[#F0EBE3] transition-colors">FAQ</a></li>
+          <li><a href="/blog" class="hover:text-[#F0EBE3] transition-colors">Blog</a></li>
+          <li><a href="/about" class="hover:text-[#F0EBE3] transition-colors">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-[#4A4540] mb-4">Legal</p>
+        <ul class="space-y-2 text-sm text-[#6B6560]">
+          <li><a href="/privacy-policy" class="hover:text-[#F0EBE3] transition-colors">Privacy Policy</a></li>
+          <li><a href="/terms-of-service" class="hover:text-[#F0EBE3] transition-colors">Terms of Service</a></li>
+          <li><a href="mailto:a.mhamimi@outlook.com" class="hover:text-[#F0EBE3] transition-colors">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/5 py-5">
+      <p class="text-center text-xs text-[#4A4540]">© 2025 ScriptDrop. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js" defer></script>
+
+  <script>
+    // Mobile nav toggle
+    document.getElementById('nav-toggle').addEventListener('click', function() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+  </script>
+
+  {% block extra_scripts %}{% endblock %}
+</body>
+</html>
